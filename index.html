@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#FAF7F2" id="meta-theme-color" />
+  <title>Unit 1 掌上背单词 · 97词</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D95D48'/%3E%3Cpath d='M20 18h20a4 4 0 0 1 4 4v24a2 2 0 0 1-2 2H22a4 4 0 0 1-4-4V20a2 2 0 0 1 2-2z' fill='%23FFFDF9'/%3E%3Cpath d='M24 25h14M24 32h14M24 39h9' stroke='%23D95D48' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F2ECE3;
+      --bg-pill: #EFE8DD;
+      --text: #1E242B;
+      --text-secondary: #5D6672;
+      --text-muted: #8B939E;
+      --accent: #D95D48;
+      --accent-soft: rgba(217, 93, 72, 0.12);
+      --accent-hover: #C44C38;
+      --green: #239666;
+      --green-soft: rgba(35, 150, 102, 0.12);
+      --amber: #D68022;
+      --amber-soft: rgba(214, 128, 34, 0.13);
+      --red: #D94848;
+      --red-soft: rgba(217, 72, 72, 0.12);
+      --border: rgba(30, 36, 43, 0.08);
+      --shadow-sm: 0 2px 8px rgba(30, 36, 43, 0.05);
+      --shadow-card: 0 10px 28px rgba(30, 36, 43, 0.08), 0 2px 6px rgba(30, 36, 43, 0.04);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --nav-height: 64px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      --font-ipa: "Lucida Sans Unicode", "DejaVu Sans", "Segoe UI", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #13161A;
+      --bg-elevated: #1D2228;
+      --bg-subtle: #252B33;
+      --bg-pill: #2A313A;
+      --text: #F1F3F5;
+      --text-secondary: #A7B0BC;
+      --text-muted: #76808D;
+      --accent: #E6715C;
+      --accent-soft: rgba(230, 113, 92, 0.16);
+      --accent-hover: #EE836F;
+      --green: #34B47E;
+      --green-soft: rgba(52, 180, 126, 0.16);
+      --amber: #ECA044;
+      --amber-soft: rgba(236, 160, 68, 0.16);
+      --red: #EE6565;
+      --red-soft: rgba(238, 101, 101, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-top: var(--safe-top);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(217, 93, 72, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    /* Scope chips */
+    .scope-scroll {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 16px 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .scope-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(217, 93, 72, 0.24);
+    }
+
+    .chip-count {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    /* Main Panel */
+    .panel {
+      display: none;
+      flex: 1;
+      padding: 10px 16px 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* Sub-toolbar */
+    .study-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: 11px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--bg-elevated);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-toggles {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Progress bar */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Flashcard */
+    .card-stage {
+      perspective: 1200px;
+      position: relative;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      touch-action: pan-y;
+    }
+
+    .flashcard.dragging {
+      transition: none;
+    }
+
+    .swipe-hint-badge {
+      position: absolute;
+      top: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.1s ease;
+    }
+
+    .swipe-hint-left {
+      right: 16px;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red);
+    }
+
+    .swipe-hint-right {
+      left: 16px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .badge.status-mastered {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge.status-fuzzy {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge.status-learning {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .card-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .circle-btn.starred {
+      color: #E5A00D;
+      background: rgba(229, 160, 13, 0.14);
+      border-color: transparent;
+    }
+
+    .circle-btn.speaking {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .card-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 6px;
+      gap: 10px;
+    }
+
+    .word-text {
+      font-size: clamp(28px, 7.5vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .word-text.phrase {
+      font-size: clamp(23px, 6.2vw, 30px);
+    }
+
+    .ipa-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ipa-text {
+      font-family: var(--font-ipa);
+      font-size: 16px;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .pos-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .meaning-box {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .meaning-cn {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .example-box {
+      width: 100%;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .example-en {
+      color: var(--text);
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .example-speak {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .example-cn {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      margin-top: 3px;
+    }
+
+    .tap-prompt {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .audio-prompt-btn {
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Action buttons under card */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .rate-btn {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .rate-btn:active {
+      transform: scale(0.96);
+    }
+
+    .rate-btn span.sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.78;
+    }
+
+    .rate-btn.forgot {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: transparent;
+    }
+
+    .rate-btn.fuzzy {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+    }
+
+    .rate-btn.know {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: transparent;
+    }
+
+    .reveal-big-btn {
+      width: 100%;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(217, 93, 72, 0.25);
+    }
+
+    .reveal-big-btn:active {
+      transform: scale(0.98);
+    }
+
+    .nav-prev-next {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ghost-btn:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    /* Quiz Panel */
+    .surface-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-question-word {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      margin: 8px 0 6px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-option:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .quiz-option.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .quiz-option.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* Spelling Panel */
+    .spell-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .spell-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.03em;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .spell-input:focus {
+      border-color: var(--accent);
+    }
+
+    .spell-input.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .spell-input.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .spell-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    /* Wordlist Panel */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .word-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .word-row-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .word-row-head {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .word-row-en {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .word-row-ipa {
+      font-family: var(--font-ipa);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .word-row-cn {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .masked {
+      filter: blur(5px);
+      background: var(--bg-subtle);
+      color: transparent !important;
+      border-radius: 6px;
+      user-select: none;
+    }
+
+    .word-row-side {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .dot-status {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-pill);
+    }
+
+    .dot-status.mastered { background: var(--green); }
+    .dot-status.fuzzy { background: var(--amber); }
+    .dot-status.learning { background: var(--red); }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: 100%;
+      max-width: 560px;
+      height: calc(var(--nav-height) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 40;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    .nav-icon {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 20, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-elevated);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 20px calc(22px + var(--safe-bottom));
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+      max-height: 85dvh;
+      overflow-y: auto;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(68px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 80;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .data-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
+      .sheet {
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge">97</div>
+          <div>
+            <div class="brand-title">Unit 1 掌上背单词</div>
+            <div class="brand-sub" id="header-sub">已掌握 0 / 97 · 今日学习 0</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-accent" title="切换英音/美音">英音</button>
+          <button class="icon-btn" id="btn-auto-audio" title="切卡自动发音">自动读</button>
+          <button class="icon-btn" id="btn-theme" title="深浅主题">🌙</button>
+        </div>
+      </div>
+      <div class="scope-scroll" id="scope-bar"></div>
+    </header>
+
+    <!-- 1. 背词卡片 -->
+    <main class="panel active" id="panel-learn">
+      <div class="study-controls">
+        <div class="seg-group" id="learn-mode-seg">
+          <button class="seg-btn active" data-mode="en2cn">看英忆中</button>
+          <button class="seg-btn" data-mode="cn2en">看中忆英</button>
+          <button class="seg-btn" data-mode="listen">听音识词</button>
+        </div>
+        <div class="mini-toggles">
+          <button class="icon-btn" id="btn-shuffle">顺序</button>
+          <button class="icon-btn" id="btn-unmastered-only">含已掌握</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span id="learn-progress-text">0 / 0</span>
+        <div class="progress-track"><div class="progress-fill" id="learn-progress-fill" style="width: 0%"></div></div>
+        <span id="learn-mastered-pill">掌握 0</span>
+      </div>
+
+      <div id="learn-stage"></div>
+    </main>
+
+    <!-- 2. 测验 -->
+    <main class="panel" id="panel-quiz">
+      <div class="study-controls">
+        <div class="seg-group" id="quiz-type-seg">
+          <button class="seg-btn active" data-qtype="en2cn">英选汉</button>
+          <button class="seg-btn" data-qtype="cn2en">汉选英</button>
+          <button class="seg-btn" data-qtype="audio">听音选词</button>
+        </div>
+        <div class="seg-group" id="quiz-len-seg">
+          <button class="seg-btn active" data-qlen="10">10题</button>
+          <button class="seg-btn" data-qlen="20">20题</button>
+          <button class="seg-btn" data-qlen="0">全部</button>
+        </div>
+      </div>
+      <div id="quiz-stage"></div>
+    </main>
+
+    <!-- 3. 拼写 -->
+    <main class="panel" id="panel-spell">
+      <div class="study-controls">
+        <span style="font-size: 13px; color: var(--text-secondary); font-weight: 600;">看释义 / 听发音拼写单词</span>
+        <div class="mini-toggles">
+          <button class="icon-btn" id="btn-spell-shuffle">随机出题</button>
+          <button class="icon-btn" id="btn-spell-restart">重新开始</button>
+        </div>
+      </div>
+      <div id="spell-stage"></div>
+    </main>
+
+    <!-- 4. 词表与进度 -->
+    <main class="panel" id="panel-list">
+      <div class="stats-grid" id="stats-grid"></div>
+
+      <div class="search-bar">
+        <input type="search" class="search-input" id="list-search" placeholder="搜索英文、中文释义或词性..." />
+        <button class="icon-btn" id="btn-mask-cn">遮中文</button>
+        <button class="icon-btn" id="btn-mask-en">遮英文</button>
+      </div>
+
+      <div class="study-controls">
+        <div class="seg-group" id="list-filter-seg">
+          <button class="seg-btn active" data-lfilter="all">全部</button>
+          <button class="seg-btn" data-lfilter="unmastered">未掌握</button>
+          <button class="seg-btn" data-lfilter="mistakes">错词</button>
+          <button class="seg-btn" data-lfilter="starred">收藏</button>
+          <button class="seg-btn" data-lfilter="phrase">短语</button>
+        </div>
+        <span id="list-count-text" style="font-size: 12px; color: var(--text-muted);">97 词</span>
+      </div>
+
+      <div class="word-list" id="word-list"></div>
+
+      <div class="data-tools">
+        <button class="ghost-btn" id="btn-export">导出进度备份</button>
+        <button class="ghost-btn" id="btn-import">导入进度</button>
+        <button class="ghost-btn" id="btn-reset" style="color: var(--red);">清空学习记录</button>
+      </div>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active" data-tab="learn">
+        <span class="nav-icon">🗂️</span>
+        <span>背单词</span>
+      </button>
+      <button class="nav-item" data-tab="quiz">
+        <span class="nav-icon">⚡</span>
+        <span>测验</span>
+      </button>
+      <button class="nav-item" data-tab="spell">
+        <span class="nav-icon">⌨️</span>
+        <span>拼写</span>
+      </button>
+      <button class="nav-item" data-tab="list">
+        <span class="nav-icon">📖</span>
+        <span>词表</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Detail Sheet -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="sheet" id="detail-sheet"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 97 条词表数据（严格对应四张教材图片）
+    // =========================================================================
+    const VOCAB_DATA = [
+      // --- 第1组：图片1 New Words (23词) ---
+      { id: 1, page: 1, word: "survive", ipa: "/sə'vaɪv/", pos: "v.", cn: "艰难度过", exEn: "Freshmen learn how to survive the busy first week.", exCn: "新生们学习如何艰难度过忙碌的第一周。" },
+      { id: 2, page: 1, word: "prom", ipa: "/prɒm/", pos: "n.", cn: "班级舞会", exEn: "Everyone dressed up for the senior prom.", exCn: "大家都盛装出席了毕业班级舞会。" },
+      { id: 3, page: 1, word: "weird", ipa: "/wɪəd/", pos: "a.", cn: "不可思议的", exEn: "It felt weird to live away from home at first.", exCn: "起初离开家独自生活感觉真不可思议。" },
+      { id: 4, page: 1, word: "stuff", ipa: "/stʌf/", pos: "n.", cn: "东西", exEn: "We packed all our dorm stuff into two boxes.", exCn: "我们把宿舍的所有东西装进了两个箱子。" },
+      { id: 5, page: 1, word: "bunk", ipa: "/bʌŋk/", pos: "n.", cn: "铺位", exEn: "He climbed up to his top bunk to read.", exCn: "他爬上自己的上铺看书。" },
+      { id: 6, page: 1, word: "cookout", ipa: "/'kʊkaʊt/", pos: "n.", cn: "露天或野外烧烤餐", exEn: "The welcome cookout on the lawn was full of laughter.", exCn: "草坪上的迎新露天烧烤餐充满了欢声笑语。" },
+      { id: 7, page: 1, word: "social", ipa: "/'səʊʃəl/", pos: "n.", cn: "联欢会", exEn: "We made three new friends at the class social.", exCn: "我们在班级联欢会上交了三位新朋友。" },
+      { id: 8, page: 1, word: "energetically", ipa: "/ˌenə'dʒetɪkəlɪ/", pos: "ad.", cn: "精力充沛地", exEn: "She joined every campus activity energetically.", exCn: "她精力充沛地参加了每一项校园活动。" },
+      { id: 9, page: 1, word: "explore", ipa: "/ɪk'splɔː/", pos: "v.", cn: "探索", exEn: "Take time to explore the library and new courses.", exCn: "花些时间去探索图书馆和新课程吧。" },
+      { id: 10, page: 1, word: "literally", ipa: "/'lɪtərəlɪ/", pos: "ad.", cn: "简直（加强语气）", exEn: "There are literally hundreds of clubs to choose from.", exCn: "这里简直有上百个社团可供选择。" },
+      { id: 11, page: 1, word: "voluntarily", ipa: "/'vɒləntərɪlɪ/", pos: "ad.", cn: "自愿地", exEn: "He stayed behind voluntarily to help clean up.", exCn: "他自愿留下来帮忙打扫。" },
+      { id: 12, page: 1, word: "leisure", ipa: "/'leʒə; 'liːʒə/", pos: "a.", cn: "空闲的", exEn: "We talked about movies during our leisure time.", exCn: "我们在空闲时间聊起了电影。" },
+      { id: 13, page: 1, word: "whirlwind", ipa: "/'wɜːlˌwɪnd/", pos: "n.", cn: "一连串忙乱的事情", exEn: "The first month of college was a real whirlwind.", exCn: "大学的第一个月真是一连串忙乱的事情。" },
+      { id: 14, page: 1, word: "cherished", ipa: "/'tʃerɪʃt/", pos: "a.", cn: "珍爱的", exEn: "Those campus days became my most cherished memories.", exCn: "那些校园时光成了我最珍爱的回忆。" },
+      { id: 15, page: 1, word: "overshadow", ipa: "/ˌəʊvə'ʃædəʊ/", pos: "v.", cn: "掩盖", exEn: "Do not let small worries overshadow your joy.", exCn: "不要让小小的烦恼掩盖了你的快乐。" },
+      { id: 16, page: 1, word: "consequence", ipa: "/'kɒnsɪkwəns/", pos: "n.", cn: "结果；后果", exEn: "Think carefully about every consequence of your choice.", exCn: "认真思考你所做选择的每一个后果。" },
+      { id: 17, page: 1, word: "genuine", ipa: "/'dʒenjuɪn/", pos: "a.", cn: "真诚的；坦率的", exEn: "Her genuine smile put everyone at ease.", exCn: "她真诚的微笑让每个人都感到安心。" },
+      { id: 18, page: 1, word: "expand", ipa: "/ɪk'spænd/", pos: "v.", cn: "扩大", exEn: "Reading widely helps expand your vocabulary.", exCn: "广泛阅读有助于扩大你的词汇量。" },
+      { id: 19, page: 1, word: "horizon", ipa: "/hə'raɪzən/", pos: "n.", cn: "视野", exEn: "Traveling abroad broadened his horizon.", exCn: "出国旅行开阔了他的视野。" },
+      { id: 20, page: 1, word: "incredible", ipa: "/ɪn'kredɪbl/", pos: "a.", cn: "了不起的", exEn: "They made an incredible effort to finish on time.", exCn: "他们做出了了不起的努力以按时完成。" },
+      { id: 21, page: 1, word: "lifelong", ipa: "/'laɪflɒŋ/", pos: "a.", cn: "终生的", exEn: "Many college roommates become lifelong friends.", exCn: "许多大学室友都会成为终生的朋友。" },
+      { id: 22, page: 1, word: "challenge-laden", ipa: "/'tʃælɪndʒ-'leɪdən/", pos: "a.", cn: "充满挑战的", exEn: "Ahead of us lies a challenge-laden but exciting year.", exCn: "摆在我们面前的是充满挑战却又激动人心的一年。" },
+      { id: 23, page: 1, word: "stressful", ipa: "/'stresfəl/", pos: "a.", cn: "有压力的", exEn: "Preparing for final exams can be quite stressful.", exCn: "准备期末考试可能会让人感到相当有压力。" },
+
+      // --- 第2组：图片2 New Words and Expressions (33词) ---
+      { id: 24, page: 2, word: "string", ipa: "/strɪŋ/", pos: "n.", cn: "弦", exEn: "Suddenly a violin string snapped on stage.", exCn: "突然舞台上的一根小提琴弦断了。" },
+      { id: 25, page: 2, word: "concert", ipa: "/'kɒnsət/", pos: "n.", cn: "音乐会", exEn: "The audience waited quietly for the concert to begin.", exCn: "观众安静地等待音乐会开始。" },
+      { id: 26, page: 2, word: "strike", ipa: "/straɪk/", pos: "v.", cn: "（指灾难、疾病等）侵袭", exEn: "Illness can strike when people least expect it.", exCn: "疾病往往在人们最意想不到的时候侵袭。" },
+      { id: 27, page: 2, word: "polio", ipa: "/'pəʊlɪəʊ/", pos: "n.", cn: "小儿麻痹症", exEn: "He suffered from polio as a young child.", exCn: "他小时候曾患过小儿麻痹症。" },
+      { id: 28, page: 2, word: "crutch", ipa: "/krʌtʃ/", pos: "n.", cn: "腋杖", exEn: "He walked slowly across the stage with a crutch.", exCn: "他拄着腋杖缓缓走过舞台。" },
+      { id: 29, page: 2, word: "majestically", ipa: "/mə'dʒestɪkəlɪ/", pos: "ad.", cn: "庄重地；威严地", exEn: "The musician rose majestically to face the crowd.", exCn: "那位音乐家庄重地站起身面对观众。" },
+      { id: 30, page: 2, word: "bar", ipa: "/bɑː/", pos: "n.", cn: "（音乐）小节", exEn: "The orchestra paused for a single bar before resuming.", exCn: "管弦乐队在继续演奏前停顿了一个小节。" },
+      { id: 31, page: 2, word: "limp", ipa: "/lɪmp/", pos: "v.", cn: "瘸着走；跛行", exEn: "Though he had to limp onto the stage, he smiled warmly.", exCn: "尽管他不得不跛行着走上舞台，他依然温暖地微笑。" },
+      { id: 32, page: 2, word: "signal", ipa: "/'sɪɡnəl/", pos: "v.", cn: "示意", exEn: "He nodded to signal the conductor to start again.", exCn: "他点头示意指挥重新开始。" },
+      { id: 33, page: 2, word: "conductor", ipa: "/kən'dʌktə/", pos: "n.", cn: "（乐队的）指挥", exEn: "The conductor raised his baton to cue the musicians.", exCn: "指挥举起指挥棒向乐手发出提示。" },
+      { id: 34, page: 2, word: "orchestra", ipa: "/'ɔːkɪstrə/", pos: "n.", cn: "管弦乐队", exEn: "The entire orchestra followed his lead seamlessly.", exCn: "整个管弦乐队天衣无缝地配合着他的演奏。" },
+      { id: 35, page: 2, word: "passion", ipa: "/'pæʃən/", pos: "n.", cn: "激情；热情", exEn: "He played every note with deep passion.", exCn: "他满怀激情地演奏着每一个音符。" },
+      { id: 36, page: 2, word: "purity", ipa: "/'pjʊərətɪ/", pos: "n.", cn: "纯净；纯洁", exEn: "Everyone was moved by the purity of the melody.", exCn: "每个人都被旋律的纯净深深打动。" },
+      { id: 37, page: 2, word: "harmonious", ipa: "/hɑː'məʊnɪəs/", pos: "a.", cn: "和谐的；协调的", exEn: "The strings and piano created a harmonious sound.", exCn: "弦乐和钢琴共同奏出了和谐的乐音。" },
+      { id: 38, page: 2, word: "refuse", ipa: "/rɪ'fjuːz/", pos: "v.", cn: "拒绝；不愿", exEn: "He refused to give up even with only three strings left.", exCn: "即使只剩下三根弦，他也拒绝放弃。" },
+      { id: 39, page: 2, word: "modulate", ipa: "/'mɒdjʊleɪt/", pos: "v.", cn: "使转调", exEn: "The player had to modulate the music in his head.", exCn: "演奏者不得不在脑海中为乐曲转调。" },
+      { id: 40, page: 2, word: "recompose", ipa: "/ˌriːkəm'pəʊz/", pos: "v.", cn: "重编；改作", exEn: "He managed to recompose the piece on the spot.", exCn: "他设法当场重编了这首曲子。" },
+      { id: 41, page: 2, word: "de-tune", ipa: "/diː'tjuːn/", pos: "v.", cn: "对……微调音高", exEn: "He paused to de-tune the remaining strings slightly.", exCn: "他停下来对其余几根弦微调音高。" },
+      { id: 42, page: 2, word: "awesome", ipa: "/'ɔːsəm/", pos: "a.", cn: "令人敬畏的", exEn: "An awesome silence filled the concert hall.", exCn: "音乐厅里弥漫着令人敬畏的寂静。" },
+      { id: 43, page: 2, word: "extraordinary", ipa: "/ɪk'strɔːdənərɪ/", pos: "a.", cn: "非凡的；特别的", exEn: "It was an extraordinary performance nobody would forget.", exCn: "那是一场无人会遗忘的非凡演出。" },
+      { id: 44, page: 2, word: "outburst", ipa: "/'aʊtbɜːst/", pos: "n.", cn: "爆发", exEn: "When he finished, there was a huge outburst of cheers.", exCn: "演奏结束时，全场爆发出热烈的欢呼。" },
+      { id: 45, page: 2, word: "applause", ipa: "/ə'plɔːz/", pos: "n.", cn: "鼓掌；喝彩", exEn: "Thunderous applause echoed through the hall.", exCn: "雷鸣般的掌声在礼堂中回荡。" },
+      { id: 46, page: 2, word: "auditorium", ipa: "/ˌɔːdɪ'tɔːrɪəm/", pos: "n.", cn: "听众席；观众席；礼堂", exEn: "Every person in the auditorium stood up to cheer.", exCn: "礼堂里的每一个人都站起来喝彩。" },
+      { id: 47, page: 2, word: "wipe", ipa: "/waɪp/", pos: "v.", cn: "擦去", exEn: "He reached for a handkerchief to wipe his brow.", exCn: "他伸手拿手帕擦去额头上的汗。" },
+      { id: 48, page: 2, word: "sweat", ipa: "/swet/", pos: "n.", cn: "汗", exEn: "Drops of sweat shone on his forehead after the show.", exCn: "演出结束后，他额头上闪耀着汗珠。" },
+      { id: 49, page: 2, word: "boastfully", ipa: "/'bəʊstfəlɪ/", pos: "ad.", cn: "自夸地", exEn: "He spoke humbly, not boastfully, about his skill.", exCn: "他谦虚而非自夸地谈论自己的技艺。" },
+      { id: 50, page: 2, word: "sacred", ipa: "/'seɪkrɪd/", pos: "a.", cn: "神圣的", exEn: "To the artist, music is a sacred gift.", exCn: "对这位艺术家而言，音乐是一份神圣的礼物。" },
+      { id: 51, page: 2, word: "shaky", ipa: "/'ʃeɪkɪ/", pos: "a.", cn: "颤抖的；不稳固的", exEn: "Even on a shaky start, courage carries us forward.", exCn: "即使起步不稳，勇气也会带我们继续前行。" },
+      { id: 52, page: 2, word: "fast-changing", ipa: "/fɑːst'tʃeɪndʒɪŋ/", pos: "a.", cn: "快速变化的；日新月异的", exEn: "We live in a fast-changing and complex world.", exCn: "我们生活在一个日新月异而又复杂的世界。" },
+      { id: 53, page: 2, word: "bewildering", ipa: "/bɪ'wɪldərɪŋ/", pos: "a.", cn: "令人迷惑的；使人糊涂的", exEn: "Sometimes life feels like a bewildering puzzle.", exCn: "有时生活就像一个令人迷惑的谜题。" },
+      { id: 54, page: 2, word: "be stricken with", ipa: "", pos: "phr.", cn: "受……折磨；患……病", exEn: "He was stricken with a serious illness at four.", exCn: "他在四岁时患上了一场重病。" },
+      { id: 55, page: 2, word: "with the aid of", ipa: "", pos: "phr.", cn: "借助于", exEn: "With the aid of two crutches, he walked onto the stage.", exCn: "借助于双拐，他走上了舞台。" },
+      { id: 56, page: 2, word: "find out", ipa: "", pos: "phr.", cn: "发现；查明", exEn: "Our task is to find out how to make music with what remains.", exCn: "我们的任务是去发现如何用剩下的条件奏出乐章。" },
+
+      // --- 第3组：图片3 New Words (18词) ---
+      { id: 57, page: 3, word: "approach", ipa: "/ə'prəʊtʃ/", pos: "v.", cn: "接近；靠近", exEn: "A young boy began to approach the ticket counter.", exCn: "一个小男孩开始靠近售票柜台。" },
+      { id: 58, page: 3, word: "suitcase", ipa: "/'sjuːtkeɪs/", pos: "n.", cn: "手提箱；衣箱", exEn: "He carried a worn leather suitcase in one hand.", exCn: "他一只手提着一个破旧的皮手提箱。" },
+      { id: 59, page: 3, word: "communicate", ipa: "/kə'mjuːnɪkeɪt/", pos: "v.", cn: "传达；沟通", exEn: "Music can communicate feelings beyond words.", exCn: "音乐能够传达超越语言的情感。" },
+      { id: 60, page: 3, word: "consider", ipa: "/kən'sɪdə/", pos: "v.", cn: "认为；把……视为", exEn: "Many people consider perseverance the key to success.", exCn: "许多人把坚持视为成功的关键。" },
+      { id: 61, page: 3, word: "massive", ipa: "/'mæsɪv/", pos: "a.", cn: "巨大的；严重的", exEn: "The snowstorm caused massive delays across the city.", exCn: "暴风雪导致全城出现了严重的延误。" },
+      { id: 62, page: 3, word: "second-hand", ipa: "/ˌsekənd'hænd/", pos: "a.", cn: "旧的；二手的", exEn: "He bought a second-hand violin from a small shop.", exCn: "他在一家小店里买了一把二手小提琴。" },
+      { id: 63, page: 3, word: "disdain", ipa: "/dɪs'deɪn/", pos: "n.", cn: "鄙视；轻视", exEn: "Never treat an ordinary-looking stranger with disdain.", exCn: "永远不要用轻视的态度对待外表普通的陌生人。" },
+      { id: 64, page: 3, word: "miserable", ipa: "/'mɪzərəbl/", pos: "n.", cn: "悲惨的人；不幸的人", exEn: "The warm story brings comfort to the miserable.", exCn: "这个温暖的故事给不幸的人带来了慰藉。" },
+      { id: 65, page: 3, word: "rumour", ipa: "/'ruːmə/", pos: "n.", cn: "传闻；谣言；流言", exEn: "Soon a rumour spread that a famous violinist was in town.", exCn: "很快传闻散播开来，说一位著名小提琴家来到了镇上。" },
+      { id: 66, page: 3, word: "secure", ipa: "/sɪ'kjʊə/", pos: "v.", cn: "获得", exEn: "After much effort, he managed to secure a front-row ticket.", exCn: "经过一番努力，他终于获得了一张前排门票。" },
+      { id: 67, page: 3, word: "courtesy", ipa: "/'kɜːtɪsɪ/", pos: "n.", cn: "礼貌", exEn: "She greeted every guest with genuine courtesy.", exCn: "她以真诚的礼貌迎接每一位客人。" },
+      { id: 68, page: 3, word: "appearance", ipa: "/ə'pɪərəns/", pos: "n.", cn: "出场；登台", exEn: "The crowd cheered loudly at his sudden appearance.", exCn: "他突然登台时，人群高声欢呼。" },
+      { id: 69, page: 3, word: "tour", ipa: "/tʊə/", pos: "n.", cn: "巡回演出", exEn: "The orchestra is leaving on a European tour next month.", exCn: "这支管弦乐队下个月将启程进行欧洲巡回演出。" },
+      { id: 70, page: 3, word: "suspect", ipa: "/sə'spekt/", pos: "v.", cn: "怀疑；对……有所觉察", exEn: "At first no one suspected who the quiet traveler was.", exCn: "起初没有人觉察到那位安静的旅客究竟是谁。" },
+      { id: 71, page: 3, word: "continue", ipa: "/kən'tɪnjuː/", pos: "v.", cn: "继续", exEn: "Despite the cold weather, they decided to continue the trip.", exCn: "尽管天气寒冷，他们还是决定继续这段旅程。" },
+      { id: 72, page: 3, word: "hand-carved", ipa: "/'hændkɑːvd/", pos: "a.", cn: "手刻的", exEn: "Inside the case lay a priceless hand-carved violin.", exCn: "琴盒里放着一把价值连城的手刻小提琴。" },
+      { id: 73, page: 3, word: "second", ipa: "/'sekənd/", pos: "n.", cn: "秒", exEn: "For a second, nobody in the room said a word.", exCn: "有一秒钟，屋里没有一个人说话。" },
+      { id: 74, page: 3, word: "director", ipa: "/daɪ'rektə/", pos: "n.", cn: "导演", exEn: "The stage director checked the lighting before the show.", exCn: "舞台导演在演出前检查了灯光。" },
+
+      // --- 第4组：图片4 New Words and Expressions (23词) ---
+      { id: 75, page: 4, word: "wrinkled", ipa: "/'rɪŋkld/", pos: "a.", cn: "有皱纹的", exEn: "The elderly professor had a kind, wrinkled face.", exCn: "那位老教授有着一张慈祥而有皱纹的脸庞。" },
+      { id: 76, page: 4, word: "beam", ipa: "/biːm/", pos: "v.", cn: "面露喜色；微笑", exEn: "Seeing his old student, the teacher began to beam.", exCn: "看到昔日的学生，老师面露喜色。" },
+      { id: 77, page: 4, word: "enthusiastically", ipa: "/ɪnˌθjuːzɪ'æstɪkəlɪ/", pos: "ad.", cn: "热情地", exEn: "The students welcomed their mentor enthusiastically.", exCn: "学生们热情地欢迎他们的导师。" },
+      { id: 78, page: 4, word: "respond", ipa: "/rɪ'spɒnd/", pos: "v.", cn: "回答", exEn: "How did your parents respond to the good news?", exCn: "你的父母对这个好消息是如何回答的？" },
+      { id: 79, page: 4, word: "innocent", ipa: "/'ɪnəsənt/", pos: "a.", cn: "天真的", exEn: "She asked an innocent question that made everyone laugh.", exCn: "她问了一个天真的问题，逗得大家都笑了。" },
+      { id: 80, page: 4, word: "curious", ipa: "/'kjʊərɪəs/", pos: "a.", cn: "好奇的", exEn: "Young learners are naturally curious about the world.", exCn: "年轻的学习者天生对世界充满好奇。" },
+      { id: 81, page: 4, word: "motivate", ipa: "/'məʊtɪveɪt/", pos: "v.", cn: "激励", exEn: "A good teacher knows how to motivate students.", exCn: "一位好老师懂得如何激励学生。" },
+      { id: 82, page: 4, word: "instant", ipa: "/'ɪnstənt/", pos: "a.", cn: "立即的", exEn: "His warm encouragement brought an instant change.", exCn: "他温暖的鼓励带来了立即的改变。" },
+      { id: 83, page: 4, word: "nonstop", ipa: "/ˌnɒn'stɒp/", pos: "ad.", cn: "不停地", exEn: "They chatted nonstop over milk shakes for an hour.", exCn: "他们喝着奶昔不停地聊了一个小时。" },
+      { id: 84, page: 4, word: "wisdom", ipa: "/'wɪzdəm/", pos: "n.", cn: "智慧", exEn: "He shared words of wisdom about life and study.", exCn: "他分享了关于生活与学习的智慧箴言。" },
+      { id: 85, page: 4, word: "course", ipa: "/kɔːs/", pos: "n.", cn: "过程", exEn: "Over the course of four years, we learned a lot.", exCn: "在四年的过程中，我们学到了很多。" },
+      { id: 86, page: 4, word: "icon", ipa: "/'aɪkɒn/", pos: "n.", cn: "偶像", exEn: "To many students, the coach was a true campus icon.", exCn: "在许多学生心中，这位教练是真正的校园偶像。" },
+      { id: 87, page: 4, word: "semester", ipa: "/sɪ'mestə/", pos: "n.", cn: "学期", exEn: "This semester will be busy yet rewarding.", exCn: "这个学期将会忙碌却富有收获。" },
+      { id: 88, page: 4, word: "banquet", ipa: "/'bæŋkwɪt/", pos: "n.", cn: "宴会", exEn: "A graduation banquet was held in the main hall.", exCn: "大礼堂里举行了一场毕业宴会。" },
+      { id: 89, page: 4, word: "productive", ipa: "/prə'dʌktɪv/", pos: "a.", cn: "富有成效的", exEn: "Setting daily goals leads to a productive semester.", exCn: "设定每日目标能带来富有成效的一学期。" },
+      { id: 90, page: 4, word: "opportunity", ipa: "/ˌɒpə'tjuːnətɪ/", pos: "n.", cn: "机会", exEn: "Do not miss this opportunity to improve yourself.", exCn: "不要错过这个提升自我的机会。" },
+      { id: 91, page: 4, word: "tribute", ipa: "/'trɪbjuːt/", pos: "n.", cn: "礼物；颂词；称赞", exEn: "The students wrote a touching tribute to their teacher.", exCn: "学生们写了一篇感人的颂词献给老师。" },
+      { id: 92, page: 4, word: "beam up at sb.", ipa: "", pos: "phr.", cn: "冲着某人微笑", exEn: "The little girl beamed up at her father.", exCn: "小女孩抬头冲着她的爸爸微笑。" },
+      { id: 93, page: 4, word: "light up", ipa: "", pos: "phr.", cn: "（使）放光彩；（使）发亮", exEn: "Her eyes lit up when she heard the encouraging words.", exCn: "听到鼓励的话语时，她的眼睛发亮了。" },
+      { id: 94, page: 4, word: "motivate sb. to do sth.", ipa: "", pos: "phr.", cn: "激励某人做某事", exEn: "His story motivates us to chase our dreams bravely.", exCn: "他的故事激励我们勇敢追逐梦想。" },
+      { id: 95, page: 4, word: "milk shake", ipa: "", pos: "phr.", cn: "奶昔", exEn: "They ordered a chocolate milk shake after class.", exCn: "下课后他们点了一杯巧克力奶昔。" },
+      { id: 96, page: 4, word: "live it up", ipa: "", pos: "phr.", cn: "享乐；狂欢", exEn: "After finals ended, the friends went out to live it up.", exCn: "期末考试结束后，朋友们出去尽情享乐。" },
+      { id: 97, page: 4, word: "in tribute to", ipa: "", pos: "phr.", cn: "对……表示敬意", exEn: "They raised their glasses in tribute to the retiring professor.", exCn: "他们举杯向即将退休的教授表示敬意。" }
+    ];
+
+    const SCOPES = [
+      { id: "all", label: "全部词库" },
+      { id: "p1", label: "图1 · 单词" },
+      { id: "p2", label: "图2 · 词表短语" },
+      { id: "p3", label: "图3 · 单词" },
+      { id: "p4", label: "图4 · Unit 1" },
+      { id: "mistakes", label: "待巩固/错词" },
+      { id: "starred", label: "收藏夹" }
+    ];
+
+    const STORAGE_KEY = "unit1_vocab_app_v1";
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            progress: parsed.progress || {}, // id -> { status: 'new'|'learning'|'fuzzy'|'mastered', mistakes: 0, starred: false, reviews: 0 }
+            prefs: {
+              theme: parsed.prefs?.theme || "light",
+              accent: parsed.prefs?.accent || "en-GB",
+              autoAudio: parsed.prefs?.autoAudio ?? false,
+              shuffle: parsed.prefs?.shuffle ?? false,
+              unmasteredOnly: parsed.prefs?.unmasteredOnly ?? false,
+              learnMode: parsed.prefs?.learnMode || "en2cn",
+              scope: parsed.prefs?.scope || "all"
+            },
+            daily: parsed.daily?.date === todayKey() ? parsed.daily : { date: todayKey(), count: 0 }
+          };
+        }
+      } catch (e) {}
+      return {
+        progress: {},
+        prefs: {
+          theme: "light",
+          accent: "en-GB",
+          autoAudio: false,
+          shuffle: false,
+          unmasteredOnly: false,
+          learnMode: "en2cn",
+          scope: "all"
+        },
+        daily: { date: todayKey(), count: 0 }
+      };
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getWordRec(id) {
+      if (!state.progress[id]) {
+        state.progress[id] = { status: "new", mistakes: 0, starred: false, reviews: 0 };
+      }
+      return state.progress[id];
+    }
+
+    function getScopeWords(scopeId) {
+      return VOCAB_DATA.filter(item => {
+        const rec = getWordRec(item.id);
+        if (scopeId === "all") return true;
+        if (scopeId === "p1") return item.page === 1;
+        if (scopeId === "p2") return item.page === 2;
+        if (scopeId === "p3") return item.page === 3;
+        if (scopeId === "p4") return item.page === 4;
+        if (scopeId === "mistakes") return rec.status === "learning" || rec.status === "fuzzy";
+        if (scopeId === "starred") return rec.starred;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 2. 工具函数：朗读、提示、Shuffle、HTML转义
+    // =========================================================================
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function cleanSpeechText(raw) {
+      return raw
+        .replace(/\bsb\./g, "somebody")
+        .replace(/\bsth\./g, "something")
+        .replace(/\bde-tune\b/gi, "detune");
+    }
+
+    function speakText(rawText, rate = 0.94, btnEl = null) {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器不支持语音朗读");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(cleanSpeechText(rawText));
+        utter.lang = state.prefs.accent;
+        utter.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length) {
+          const match = voices.find(v => v.lang.toLowerCase().startsWith(state.prefs.accent.toLowerCase()))
+            || voices.find(v => v.lang.toLowerCase().startsWith("en"));
+          if (match) utter.voice = match;
+        }
+        if (btnEl) {
+          btnEl.classList.add("speaking");
+          utter.onend = () => btnEl.classList.remove("speaking");
+          utter.onerror = () => btnEl.classList.remove("speaking");
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast("语音播放受限，请轻触喇叭重试");
+      }
+    }
+
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+
+    // =========================================================================
+    // 3. 全局 UI 同步（主题、Header统计、Scope栏、Tab切换）
+    // =========================================================================
+    let activeTab = "learn";
+
+    function applyTheme() {
+      const dark = state.prefs.theme === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.getElementById("btn-theme").textContent = dark ? "☀️" : "🌙";
+      document.getElementById("meta-theme-color").setAttribute("content", dark ? "#13161A" : "#FAF7F2");
+    }
+
+    function updateHeaderAndScopes() {
+      if (state.daily.date !== todayKey()) {
+        state.daily = { date: todayKey(), count: 0 };
+      }
+      const masteredCount = VOCAB_DATA.filter(w => getWordRec(w.id).status === "mastered").length;
+      document.getElementById("header-sub").textContent = `已掌握 ${masteredCount} / ${VOCAB_DATA.length} · 今日学习 ${state.daily.count}`;
+
+      document.getElementById("btn-accent").textContent = state.prefs.accent === "en-GB" ? "英音" : "美音";
+      const autoBtn = document.getElementById("btn-auto-audio");
+      autoBtn.classList.toggle("active", state.prefs.autoAudio);
+      autoBtn.textContent = state.prefs.autoAudio ? "自动读 ✓" : "自动读";
+
+      const bar = document.getElementById("scope-bar");
+      bar.innerHTML = SCOPES.map(s => {
+        const count = getScopeWords(s.id).length;
+        const active = state.prefs.scope === s.id ? "active" : "";
+        return `<button class="chip ${active}" data-scope="${s.id}">${esc(s.label)} <span class="chip-count">${count}</span></button>`;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`panel-${tab}`).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.toggle("active", n.dataset.tab === tab));
+
+      if (tab === "learn") renderLearn();
+      if (tab === "quiz") renderQuiz();
+      if (tab === "spell") renderSpell();
+      if (tab === "list") renderWordList();
+    }
+
+    // =========================================================================
+    // 4. 背单词模块（卡片翻转 + 手势滑动 + 队列复习）
+    // =========================================================================
+    let learnSession = {
+      queue: [],
+      index: 0,
+      flipped: false,
+      requeuedIds: new Set(),
+      sessionReviewed: 0,
+      sessionMastered: 0,
+      finished: false
+    };
+
+    function buildLearnSession(resetPosition = true) {
+      let words = getScopeWords(state.prefs.scope);
+      if (state.prefs.unmasteredOnly) {
+        words = words.filter(w => getWordRec(w.id).status !== "mastered");
+      }
+      if (state.prefs.shuffle) {
+        words = shuffleArr(words);
+      }
+      learnSession = {
+        queue: words.map(w => w.id),
+        index: 0,
+        flipped: false,
+        requeuedIds: new Set(),
+        sessionReviewed: 0,
+        sessionMastered: 0,
+        finished: words.length === 0
+      };
+      if (resetPosition) renderLearn();
+    }
+
+    function statusBadgeHTML(rec) {
+      if (rec.status === "mastered") return `<span class="badge status-mastered">已掌握</span>`;
+      if (rec.status === "fuzzy") return `<span class="badge status-fuzzy">有点模糊</span>`;
+      if (rec.status === "learning") return `<span class="badge status-learning">需加强</span>`;
+      return `<span class="badge">新词</span>`;
+    }
+
+    function renderLearn() {
+      document.getElementById("btn-shuffle").textContent = state.prefs.shuffle ? "乱序 ✓" : "顺序";
+      document.getElementById("btn-shuffle").classList.toggle("active", state.prefs.shuffle);
+      document.getElementById("btn-unmastered-only").textContent = state.prefs.unmasteredOnly ? "仅未掌握 ✓" : "含已掌握";
+      document.getElementById("btn-unmastered-only").classList.toggle("active", state.prefs.unmasteredOnly);
+
+      document.querySelectorAll("#learn-mode-seg .seg-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mode === state.prefs.learnMode);
+      });
+
+      const stage = document.getElementById("learn-stage");
+      const total = learnSession.queue.length;
+      const scopeTotal = getScopeWords(state.prefs.scope).length;
+      const scopeMastered = getScopeWords(state.prefs.scope).filter(w => getWordRec(w.id).status === "mastered").length;
+
+      document.getElementById("learn-mastered-pill").textContent = `本组掌握 ${scopeMastered}/${scopeTotal}`;
+
+      if (total === 0) {
+        document.getElementById("learn-progress-text").textContent = "0 / 0";
+        document.getElementById("learn-progress-fill").style.width = "0%";
+        const emptyMsg = state.prefs.unmasteredOnly && scopeTotal > 0
+          ? "太棒了！当前分组的所有单词都已掌握 🎉"
+          : "当前筛选分组里暂无词条";
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 32px;">✨</div>
+            <div style="font-weight: 700; color: var(--text);">${emptyMsg}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+              ${state.prefs.unmasteredOnly && scopeTotal > 0 ? `<button class="primary-btn" id="btn-show-all-cards">包含已掌握继续复习</button>` : ""}
+              <button class="ghost-btn" id="btn-back-all-scope">切回全部词库</button>
+            </div>
+          </div>`;
+        const b1 = document.getElementById("btn-show-all-cards");
+        if (b1) b1.onclick = () => { state.prefs.unmasteredOnly = false; saveState(); buildLearnSession(); };
+        const b2 = document.getElementById("btn-back-all-scope");
+        if (b2) b2.onclick = () => { selectScope("all"); };
+        return;
+      }
+
+      if (learnSession.finished || learnSession.index >= total) {
+        document.getElementById("learn-progress-text").textContent = `${total} / ${total}`;
+        document.getElementById("learn-progress-fill").style.width = "100%";
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 38px;">🏆</div>
+            <div style="font-size: 18px; font-weight: 800; color: var(--text);">本轮背诵完成！</div>
+            <div style="font-size: 13.5px;">本轮学习 ${learnSession.sessionReviewed} 次 · 标记掌握 ${learnSession.sessionMastered} 词</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+              <button class="primary-btn" id="btn-restart-learn">再来一轮</button>
+              <button class="ghost-btn" id="btn-go-quiz">去测验巩固</button>
+            </div>
+          </div>`;
+        document.getElementById("btn-restart-learn").onclick = () => buildLearnSession();
+        document.getElementById("btn-go-quiz").onclick = () => switchTab("quiz");
+        return;
+      }
+
+      const curPos = learnSession.index + 1;
+      document.getElementById("learn-progress-text").textContent = `${curPos} / ${total}`;
+      document.getElementById("learn-progress-fill").style.width = `${Math.round((curPos / total) * 100)}%`;
+
+      const wordObj = VOCAB_DATA.find(w => w.id === learnSession.queue[learnSession.index]);
+      const rec = getWordRec(wordObj.id);
+      const mode = state.prefs.learnMode;
+      const isFlipped = learnSession.flipped;
+      const isPhrase = wordObj.pos === "phr.";
+
+      let centerHTML = "";
+      if (mode === "en2cn") {
+        centerHTML = `
+          <div class="word-text ${isPhrase ? "phrase" : ""}">${esc(wordObj.word)}</div>
+          <div class="ipa-row">
+            ${wordObj.ipa ? `<span class="ipa-text">${esc(wordObj.ipa)}</span>` : ""}
+            <span class="pos-tag">${isPhrase ? "短语搭配" : esc(wordObj.pos)}</span>
+          </div>
+          ${isFlipped ? `
+            <div class="meaning-box">
+              <div class="meaning-cn">${esc(wordObj.cn)}</div>
+              <div class="example-box">
+                <div class="example-en">
+                  <span>${esc(wordObj.exEn)}</span>
+                  <button class="example-speak" data-speak="${esc(wordObj.exEn)}" title="朗读例句">🔊</button>
+                </div>
+                <div class="example-cn">${esc(wordObj.exCn)}</div>
+              </div>
+            </div>
+          ` : `<div class="tap-prompt" style="margin-top:16px;">轻触卡片查看释义与例句 · 左右滑动切卡</div>`}
+        `;
+      } else if (mode === "cn2en") {
+        centerHTML = `
+          <div class="pos-tag">${isPhrase ? "短语搭配" : esc(wordObj.pos)}</div>
+          <div class="meaning-cn" style="font-size: 23px; margin-top: 4px;">${esc(wordObj.cn)}</div>
+          ${isFlipped ? `
+            <div class="meaning-box">
+              <div class="word-text ${isPhrase ? "phrase" : ""}" style="font-size: 26px;">${esc(wordObj.word)}</div>
+              ${wordObj.ipa ? `<div class="ipa-text">${esc(wordObj.ipa)}</div>` : ""}
+              <div class="example-box">
+                <div class="example-en">
+                  <span>${esc(wordObj.exEn)}</span>
+                  <button class="example-speak" data-speak="${esc(wordObj.exEn)}" title="朗读例句">🔊</button>
+                </div>
+                <div class="example-cn">${esc(wordObj.exCn)}</div>
+              </div>
+            </div>
+          ` : `<div class="tap-prompt" style="margin-top:18px;">先想出英文拼写，再轻触卡片核对</div>`}
+        `;
+      } else {
+        // listen mode
+        centerHTML = `
+          <button class="audio-prompt-btn" id="btn-listen-center">🔊 点击播放读音</button>
+          ${isFlipped ? `
+            <div class="meaning-box">
+              <div class="word-text ${isPhrase ? "phrase" : ""}" style="font-size: 26px;">${esc(wordObj.word)}</div>
+              <div class="ipa-row">
+                ${wordObj.ipa ? `<span class="ipa-text">${esc(wordObj.ipa)}</span>` : ""}
+                <span class="pos-tag">${isPhrase ? "短语搭配" : esc(wordObj.pos)}</span>
+              </div>
+              <div class="meaning-cn">${esc(wordObj.cn)}</div>
+              <div class="example-box">
+                <div class="example-en">
+                  <span>${esc(wordObj.exEn)}</span>
+                  <button class="example-speak" data-speak="${esc(wordObj.exEn)}" title="朗读例句">🔊</button>
+                </div>
+                <div class="example-cn">${esc(wordObj.exCn)}</div>
+              </div>
+            </div>
+          ` : `<div class="tap-prompt" style="margin-top:16px;">听读音回忆单词与词义，轻触卡片揭晓</div>`}
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="card-stage">
+          <div class="flashcard" id="active-flashcard">
+            <div class="swipe-hint-badge swipe-hint-left" id="swipe-left-badge">不认识 · 重学</div>
+            <div class="swipe-hint-badge swipe-hint-right" id="swipe-right-badge">已掌握 →</div>
+            <div class="card-top">
+              <div class="card-meta-left">
+                <span class="badge">图${wordObj.page}</span>
+                ${statusBadgeHTML(rec)}
+              </div>
+              <div class="card-top-actions">
+                <button class="circle-btn" id="btn-card-slow" title="慢速朗读">🐢</button>
+                <button class="circle-btn" id="btn-card-speak" title="朗读单词">🔊</button>
+                <button class="circle-btn ${rec.starred ? "starred" : ""}" id="btn-card-star" title="收藏">${rec.starred ? "★" : "☆"}</button>
+              </div>
+            </div>
+            <div class="card-center">
+              ${centerHTML}
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted);">
+              <span># ${wordObj.id} / 97</span>
+              <span>${isFlipped ? "请选择掌握程度" : "轻触卡片翻面"}</span>
+            </div>
+          </div>
+        </div>
+
+        ${isFlipped ? `
+          <div class="rate-grid">
+            <button class="rate-btn forgot" data-rate="learning">
+              <span>不认识</span>
+              <span class="sub">稍后重现</span>
+            </button>
+            <button class="rate-btn fuzzy" data-rate="fuzzy">
+              <span>有点模糊</span>
+              <span class="sub">加入巩固</span>
+            </button>
+            <button class="rate-btn know" data-rate="mastered">
+              <span>已掌握</span>
+              <span class="sub">下一词</span>
+            </button>
+          </div>
+        ` : `
+          <button class="reveal-big-btn" id="btn-reveal-card">显示答案</button>
+        `}
+
+        <div class="nav-prev-next">
+          <button class="ghost-btn" id="btn-prev-card" ${learnSession.index === 0 ? "disabled" : ""}>← 上一个</button>
+          <button class="ghost-btn" id="btn-next-card">跳过 / 下一个 →</button>
+        </div>
+      `;
+
+      // Bind card events
+      const cardEl = document.getElementById("active-flashcard");
+      const speakBtn = document.getElementById("btn-card-speak");
+      const slowBtn = document.getElementById("btn-card-slow");
+      const starBtn = document.getElementById("btn-card-star");
+      const listenCenter = document.getElementById("btn-listen-center");
+
+      speakBtn.onclick = e => { e.stopPropagation(); speakText(wordObj.word, 0.94, speakBtn); };
+      slowBtn.onclick = e => { e.stopPropagation(); speakText(wordObj.word, 0.68, slowBtn); };
+      starBtn.onclick = e => {
+        e.stopPropagation();
+        rec.starred = !rec.starred;
+        saveState();
+        updateHeaderAndScopes();
+        renderLearn();
+        showToast(rec.starred ? "已加入收藏夹" : "已取消收藏");
+      };
+
+      if (listenCenter) {
+        listenCenter.onclick = e => { e.stopPropagation(); speakText(wordObj.word, 0.92, listenCenter); };
+      }
+
+      cardEl.querySelectorAll(".example-speak").forEach(btn => {
+        btn.onclick = e => { e.stopPropagation(); speakText(btn.dataset.speak, 0.94, btn); };
+      });
+
+      const revealBtn = document.getElementById("btn-reveal-card");
+      if (revealBtn) {
+        revealBtn.onclick = () => flipCard(wordObj);
+      }
+
+      stage.querySelectorAll(".rate-btn").forEach(btn => {
+        btn.onclick = () => rateCurrentCard(btn.dataset.rate);
+      });
+
+      document.getElementById("btn-prev-card").onclick = () => {
+        if (learnSession.index > 0) {
+          learnSession.index--;
+          learnSession.flipped = false;
+          renderLearn();
+        }
+      };
+
+      document.getElementById("btn-next-card").onclick = () => {
+        if (learnSession.index + 1 >= learnSession.queue.length) {
+          learnSession.finished = true;
+        } else {
+          learnSession.index++;
+          learnSession.flipped = false;
+        }
+        renderLearn();
+        autoSpeakIfEnabled();
+      };
+
+      attachSwipeAndTap(cardEl, wordObj);
+    }
+
+    function flipCard(wordObj) {
+      learnSession.flipped = !learnSession.flipped;
+      renderLearn();
+      if (learnSession.flipped && state.prefs.learnMode === "cn2en" && state.prefs.autoAudio) {
+        speakText(wordObj.word, 0.94);
+      }
+    }
+
+    function autoSpeakIfEnabled() {
+      if (!state.prefs.autoAudio || learnSession.finished) return;
+      if (state.prefs.learnMode === "cn2en") return;
+      const wordObj = VOCAB_DATA.find(w => w.id === learnSession.queue[learnSession.index]);
+      if (wordObj) speakText(wordObj.word, 0.94);
+    }
+
+    function rateCurrentCard(rating) {
+      const id = learnSession.queue[learnSession.index];
+      const rec = getWordRec(id);
+      rec.reviews++;
+      state.daily.count++;
+      learnSession.sessionReviewed++;
+
+      if (rating === "learning") {
+        rec.status = "learning";
+        rec.mistakes++;
+        // Insert 3 cards later so user immediately reinforces it
+        const insertAt = Math.min(learnSession.index + 4, learnSession.queue.length);
+        learnSession.queue.splice(insertAt, 0, id);
+      } else if (rating === "fuzzy") {
+        rec.status = "fuzzy";
+        if (!learnSession.requeuedIds.has(id)) {
+          learnSession.requeuedIds.add(id);
+          const insertAt = Math.min(learnSession.index + 7, learnSession.queue.length);
+          learnSession.queue.splice(insertAt, 0, id);
+        }
+      } else if (rating === "mastered") {
+        rec.status = "mastered";
+        learnSession.sessionMastered++;
+      }
+
+      saveState();
+      updateHeaderAndScopes();
+
+      if (learnSession.index + 1 >= learnSession.queue.length) {
+        learnSession.finished = true;
+      } else {
+        learnSession.index++;
+        learnSession.flipped = false;
+      }
+      renderLearn();
+      autoSpeakIfEnabled();
+    }
+
+    function attachSwipeAndTap(cardEl, wordObj) {
+      let startX = 0, startY = 0, dx = 0, dy = 0, tracking = false, horizontal = false;
+      const leftBadge = document.getElementById("swipe-left-badge");
+      const rightBadge = document.getElementById("swipe-right-badge");
+
+      cardEl.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        dx = 0; dy = 0;
+        tracking = true;
+        horizontal = false;
+        cardEl.classList.add("dragging");
+      }, { passive: true });
+
+      cardEl.addEventListener("touchmove", e => {
+        if (!tracking) return;
+        dx = e.touches[0].clientX - startX;
+        dy = e.touches[0].clientY - startY;
+        if (!horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          horizontal = true;
+        }
+        if (horizontal) {
+          cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.035}deg)`;
+          if (dx > 30) {
+            rightBadge.style.opacity = Math.min(1, (dx - 30) / 55);
+            leftBadge.style.opacity = 0;
+          } else if (dx < -30) {
+            leftBadge.style.opacity = Math.min(1, (-dx - 30) / 55);
+            rightBadge.style.opacity = 0;
+          } else {
+            leftBadge.style.opacity = 0;
+            rightBadge.style.opacity = 0;
+          }
+        }
+      }, { passive: true });
+
+      cardEl.addEventListener("touchend", () => {
+        if (!tracking) return;
+        tracking = false;
+        cardEl.classList.remove("dragging");
+        leftBadge.style.opacity = 0;
+        rightBadge.style.opacity = 0;
+
+        if (horizontal && Math.abs(dx) > 80) {
+          const dir = dx > 0 ? 1 : -1;
+          cardEl.style.transform = `translateX(${dir * 260}px) rotate(${dir * 12}deg)`;
+          cardEl.style.opacity = "0";
+          setTimeout(() => rateCurrentCard(dir > 0 ? "mastered" : "learning"), 150);
+          return;
+        }
+        cardEl.style.transform = "";
+      });
+
+      cardEl.addEventListener("click", e => {
+        if (Math.abs(dx) > 10 || Math.abs(dy) > 10) return;
+        if (e.target.closest("button")) return;
+        flipCard(wordObj);
+      });
+    }
+
+    // =========================================================================
+    // 5. 测验模块（英选汉 / 汉选英 / 听音选词）
+    // =========================================================================
+    let quizState = {
+      type: "en2cn",
+      len: 10,
+      questions: [],
+      index: 0,
+      score: 0,
+      wrongItems: [],
+      answeredOption: null
+    };
+
+    function buildQuiz(customIds = null) {
+      const pool = customIds
+        ? customIds.map(id => VOCAB_DATA.find(w => w.id === id)).filter(Boolean)
+        : getScopeWords(state.prefs.scope);
+
+      if (pool.length === 0) {
+        quizState.questions = [];
+        renderQuiz();
+        return;
+      }
+
+      const shuffled = shuffleArr(pool);
+      const count = quizState.len === 0 ? shuffled.length : Math.min(quizState.len, shuffled.length);
+      const picked = shuffled.slice(0, count);
+
+      quizState.questions = picked.map(target => {
+        const samePos = VOCAB_DATA.filter(w => w.id !== target.id && w.pos === target.pos);
+        const others = VOCAB_DATA.filter(w => w.id !== target.id && w.pos !== target.pos);
+        const distractors = [...shuffleArr(samePos), ...shuffleArr(others)].slice(0, 3);
+        const options = shuffleArr([target, ...distractors]);
+        return { target, options };
+      });
+      quizState.index = 0;
+      quizState.score = 0;
+      quizState.wrongItems = [];
+      quizState.answeredOption = null;
+      renderQuiz();
+      if (quizState.type === "audio" && quizState.questions.length) {
+        speakText(quizState.questions[0].target.word, 0.94);
+      }
+    }
+
+    function renderQuiz() {
+      document.querySelectorAll("#quiz-type-seg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.qtype === quizState.type));
+      document.querySelectorAll("#quiz-len-seg .seg-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.qlen) === quizState.len));
+
+      const stage = document.getElementById("quiz-stage");
+      const total = quizState.questions.length;
+
+      if (total === 0) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:32px;">📝</div>
+            <div style="font-weight:700; color:var(--text);">当前筛选分组暂无题目可测</div>
+            <button class="ghost-btn" onclick="selectScope('all')">切换到全部词库</button>
+          </div>`;
+        return;
+      }
+
+      if (quizState.index >= total) {
+        const acc = Math.round((quizState.score / total) * 100);
+        stage.innerHTML = `
+          <div class="surface-card" style="text-align:center;">
+            <div style="font-size:36px;">${acc >= 80 ? "🎉" : "💪"}</div>
+            <div style="font-size:20px; font-weight:800; margin-top:6px;">测验完成 · ${acc}% 正确率</div>
+            <div style="color:var(--text-secondary); font-size:13.5px; margin-top:4px;">答对 ${quizState.score} / ${total} 题${quizState.wrongItems.length ? ` · 错题已自动加入待巩固` : ""}</div>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+              <button class="primary-btn" id="btn-quiz-retry">再来一组</button>
+              ${quizState.wrongItems.length ? `<button class="ghost-btn" id="btn-quiz-wrong">专练本轮错词 (${quizState.wrongItems.length})</button>` : ""}
+            </div>
+            ${quizState.wrongItems.length ? `
+              <div style="text-align:left; margin-top:16px; border-top:1px solid var(--border); padding-top:12px;">
+                <div style="font-size:12.5px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">本轮错题回顾</div>
+                ${quizState.wrongItems.map(w => `
+                  <div style="padding:8px 0; border-bottom:1px dashed var(--border); display:flex; justify-content:space-between; gap:8px; font-size:13.5px;">
+                    <strong>${esc(w.word)}</strong>
+                    <span style="color:var(--text-secondary); text-align:right;">${esc(w.cn)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>`;
+        document.getElementById("btn-quiz-retry").onclick = () => buildQuiz();
+        const rw = document.getElementById("btn-quiz-wrong");
+        if (rw) rw.onclick = () => buildQuiz(quizState.wrongItems.map(w => w.id));
+        return;
+      }
+
+      const q = quizState.questions[quizState.index];
+      const t = q.target;
+      const answered = quizState.answeredOption !== null;
+
+      let promptHTML = "";
+      if (quizState.type === "en2cn") {
+        promptHTML = `
+          <div class="quiz-question-word">${esc(t.word)}</div>
+          <div class="ipa-row">
+            ${t.ipa ? `<span class="ipa-text">${esc(t.ipa)}</span>` : ""}
+            <span class="pos-tag">${t.pos === "phr." ? "短语" : esc(t.pos)}</span>
+            <button class="circle-btn" id="btn-quiz-speak" style="width:30px;height:30px;font-size:13px;">🔊</button>
+          </div>
+        `;
+      } else if (quizState.type === "cn2en") {
+        promptHTML = `
+          <div style="text-align:center; padding: 10px 0;">
+            <span class="pos-tag">${t.pos === "phr." ? "短语搭配" : esc(t.pos)}</span>
+            <div style="font-size: 22px; font-weight: 800; margin-top: 8px;">${esc(t.cn)}</div>
+          </div>
+        `;
+      } else {
+        promptHTML = `
+          <div style="text-align:center; padding: 8px 0;">
+            <button class="audio-prompt-btn" id="btn-quiz-speak">🔊 听音辨词</button>
+            ${answered ? `<div style="margin-top:8px; font-weight:700; font-size:17px;">${esc(t.word)} ${esc(t.ipa)}</div>` : `<div style="margin-top:8px; font-size:12.5px; color:var(--text-muted);">点击按钮可重复收听</div>`}
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <div class="progress-row" style="margin-bottom:10px;">
+          <span>第 ${quizState.index + 1} / ${total} 题</span>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.round(((quizState.index + 1) / total) * 100)}%"></div></div>
+          <span>得分 ${quizState.score}</span>
+        </div>
+
+        <div class="surface-card">
+          ${promptHTML}
+          <div class="quiz-options">
+            ${q.options.map(opt => {
+              let cls = "quiz-option";
+              if (answered) {
+                if (opt.id === t.id) cls += " correct";
+                else if (opt.id === quizState.answeredOption) cls += " wrong";
+              }
+              const label = quizState.type === "en2cn"
+                ? `${opt.pos === "phr." ? "[短语] " : opt.pos + " "}${opt.cn}`
+                : quizState.type === "cn2en"
+                  ? `${opt.word}`
+                  : `${opt.word} · ${opt.cn}`;
+              return `<button class="${cls}" data-opt="${opt.id}" ${answered ? "disabled" : ""}><span>${esc(label)}</span></button>`;
+            }).join("")}
+          </div>
+
+          ${answered ? `
+            <div class="example-box" style="margin-top:12px;">
+              <div class="example-en"><span>${esc(t.exEn)}</span></div>
+              <div class="example-cn">${esc(t.exCn)}</div>
+            </div>
+            <button class="primary-btn" id="btn-quiz-next" style="width:100%; margin-top:12px;">
+              ${quizState.index + 1 >= total ? "查看测验成绩" : "下一题 →"}
+            </button>
+          ` : ""}
+        </div>
+      `;
+
+      const qs = document.getElementById("btn-quiz-speak");
+      if (qs) qs.onclick = () => speakText(t.word, 0.94, qs);
+
+      stage.querySelectorAll(".quiz-option").forEach(btn => {
+        btn.onclick = () => {
+          const pickedId = Number(btn.dataset.opt);
+          quizState.answeredOption = pickedId;
+          const rec = getWordRec(t.id);
+          rec.reviews++;
+          state.daily.count++;
+          if (pickedId === t.id) {
+            quizState.score++;
+            if (rec.status === "new") rec.status = "fuzzy";
+          } else {
+            rec.mistakes++;
+            rec.status = "learning";
+            quizState.wrongItems.push(t);
+          }
+          saveState();
+          updateHeaderAndScopes();
+          if (quizState.type === "cn2en") speakText(t.word, 0.94);
+          renderQuiz();
+        };
+      });
+
+      const qn = document.getElementById("btn-quiz-next");
+      if (qn) {
+        qn.onclick = () => {
+          quizState.index++;
+          quizState.answeredOption = null;
+          renderQuiz();
+          if (quizState.type === "audio" && quizState.index < total) {
+            speakText(quizState.questions[quizState.index].target.word, 0.94);
+          }
+        };
+      }
+    }
+
+    // =========================================================================
+    // 6. 拼写默写模块
+    // =========================================================================
+    let spellState = {
+      queue: [],
+      index: 0,
+      shuffle: false,
+      checked: false,
+      isCorrect: false,
+      hintLevel: 0,
+      streak: 0,
+      userVal: ""
+    };
+
+    function buildSpellSession() {
+      let words = getScopeWords(state.prefs.scope);
+      if (spellState.shuffle) words = shuffleArr(words);
+      spellState.queue = words.map(w => w.id);
+      spellState.index = 0;
+      spellState.checked = false;
+      spellState.isCorrect = false;
+      spellState.hintLevel = 0;
+      spellState.userVal = "";
+      renderSpell();
+    }
+
+    function normalizeSpell(s) {
+      return s.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function renderSpell() {
+      document.getElementById("btn-spell-shuffle").classList.toggle("active", spellState.shuffle);
+      document.getElementById("btn-spell-shuffle").textContent = spellState.shuffle ? "随机 ✓" : "顺序";
+
+      const stage = document.getElementById("spell-stage");
+      const total = spellState.queue.length;
+      if (total === 0) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:32px;">⌨️</div>
+            <div style="font-weight:700; color:var(--text);">当前筛选分组暂无词条</div>
+            <button class="ghost-btn" onclick="selectScope('all')">切换到全部词库</button>
+          </div>`;
+        return;
+      }
+
+      if (spellState.index >= total) {
+        stage.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size:36px;">🎯</div>
+            <div style="font-size:18px; font-weight:800; color:var(--text);">本组拼写练习完成！</div>
+            <button class="primary-btn" id="btn-spell-again">再练一轮</button>
+          </div>`;
+        document.getElementById("btn-spell-again").onclick = buildSpellSession;
+        return;
+      }
+
+      const w = VOCAB_DATA.find(x => x.id === spellState.queue[spellState.index]);
+      const targetLenHint = w.word.split(" ").map(part => {
+        if (spellState.hintLevel === 0) return part.replace(/[a-zA-Z]/g, "_");
+        return part[0] + part.slice(1).replace(/[a-zA-Z]/g, "_");
+      }).join("  ");
+
+      stage.innerHTML = `
+        <div class="progress-row" style="margin-bottom:10px;">
+          <span>${spellState.index + 1} / ${total}</span>
+          <div class="progress-track"><div class="progress-fill" style="width:${Math.round(((spellState.index + 1) / total) * 100)}%"></div></div>
+          <span>连对 ${spellState.streak}</span>
+        </div>
+
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="pos-tag">${w.pos === "phr." ? "短语搭配" : esc(w.pos)}</span>
+            <button class="circle-btn" id="btn-spell-speak" title="听读音提示">🔊</button>
+          </div>
+
+          <div style="text-align:center; margin: 12px 0 8px;">
+            <div style="font-size: 22px; font-weight: 800;">${esc(w.cn)}</div>
+            ${w.ipa ? `<div class="ipa-text" style="margin-top:4px;">${esc(w.ipa)}</div>` : ""}
+            <div style="font-family:monospace; letter-spacing:2px; font-size:14px; color:var(--text-muted); margin-top:8px;">
+              ${esc(targetLenHint)} (${w.word.length}字符)
+            </div>
+          </div>
+
+          <div class="spell-input-wrap">
+            <input type="text"
+              id="spell-input"
+              class="spell-input ${spellState.checked ? (spellState.isCorrect ? "correct" : "wrong") : ""}"
+              value="${esc(spellState.userVal)}"
+              placeholder="在此输入英文单词或短语..."
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              enterkeyhint="done"
+              ${spellState.checked ? "readonly" : ""} />
+
+            ${spellState.checked ? `
+              <div style="text-align:center; padding:8px 10px; border-radius:10px; background:${spellState.isCorrect ? "var(--green-soft)" : "var(--red-soft)"}; color:${spellState.isCorrect ? "var(--green)" : "var(--red)"}; font-weight:700;">
+                ${spellState.isCorrect ? "✓ 拼写完全正确！" : `✗ 正确拼写：${esc(w.word)}`}
+              </div>
+              <div class="example-box">
+                <div class="example-en"><span>${esc(w.exEn)}</span></div>
+                <div class="example-cn">${esc(w.exCn)}</div>
+              </div>
+              <button class="primary-btn" id="btn-spell-next" style="width:100%;">
+                ${spellState.index + 1 >= total ? "完成本组" : "下一词 →"}
+              </button>
+            ` : `
+              <div class="spell-actions">
+                <button class="ghost-btn" id="btn-spell-hint">首字母提示</button>
+                <button class="ghost-btn" id="btn-spell-peek">看答案</button>
+                <button class="primary-btn" id="btn-spell-check">核对拼写</button>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("btn-spell-speak").onclick = () => speakText(w.word, 0.9);
+      const inp = document.getElementById("spell-input");
+
+      if (!spellState.checked) {
+        inp.focus();
+        inp.oninput = e => { spellState.userVal = e.target.value; };
+        inp.onkeydown = e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            checkSpellAnswer(w);
+          }
+        };
+        document.getElementById("btn-spell-hint").onclick = () => {
+          spellState.hintLevel = 1;
+          renderSpell();
+        };
+        document.getElementById("btn-spell-peek").onclick = () => {
+          spellState.userVal = inp.value;
+          checkSpellAnswer(w, true);
+        };
+        document.getElementById("btn-spell-check").onclick = () => checkSpellAnswer(w, false);
+      } else {
+        document.getElementById("btn-spell-next").onclick = () => {
+          spellState.index++;
+          spellState.checked = false;
+          spellState.isCorrect = false;
+          spellState.hintLevel = 0;
+          spellState.userVal = "";
+          renderSpell();
+        };
+      }
+    }
+
+    function checkSpellAnswer(w, forcedReveal = false) {
+      const val = normalizeSpell(spellState.userVal);
+      const target = normalizeSpell(w.word);
+      const ok = !forcedReveal && val === target;
+      spellState.checked = true;
+      spellState.isCorrect = ok;
+
+      const rec = getWordRec(w.id);
+      rec.reviews++;
+      state.daily.count++;
+      if (ok) {
+        spellState.streak++;
+        if (rec.status === "new") rec.status = "fuzzy";
+      } else {
+        spellState.streak = 0;
+        rec.mistakes++;
+        rec.status = "learning";
+      }
+      saveState();
+      updateHeaderAndScopes();
+      speakText(w.word, 0.94);
+      renderSpell();
+    }
+
+    // =========================================================================
+    // 7. 词表总览与详情弹窗
+    // =========================================================================
+    let listState = {
+      search: "",
+      filter: "all",
+      maskCn: false,
+      maskEn: false
+    };
+
+    function renderWordList() {
+      const total = VOCAB_DATA.length;
+      const mastered = VOCAB_DATA.filter(w => getWordRec(w.id).status === "mastered").length;
+      const learning = VOCAB_DATA.filter(w => {
+        const s = getWordRec(w.id).status;
+        return s === "learning" || s === "fuzzy";
+      }).length;
+      const starred = VOCAB_DATA.filter(w => getWordRec(w.id).starred).length;
+
+      document.getElementById("stats-grid").innerHTML = `
+        <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-label">总词数</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--green)">${mastered}</div><div class="stat-label">已掌握</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:var(--amber)">${learning}</div><div class="stat-label">巩固中</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#E5A00D">${starred}</div><div class="stat-label">收藏</div></div>
+      `;
+
+      document.getElementById("btn-mask-cn").classList.toggle("active", listState.maskCn);
+      document.getElementById("btn-mask-en").classList.toggle("active", listState.maskEn);
+      document.querySelectorAll("#list-filter-seg .seg-btn").forEach(b => b.classList.toggle("active", b.dataset.lfilter === listState.filter));
+
+      const q = listState.search.trim().toLowerCase();
+      let items = getScopeWords(state.prefs.scope).filter(w => {
+        const rec = getWordRec(w.id);
+        if (listState.filter === "unmastered" && rec.status === "mastered") return false;
+        if (listState.filter === "mistakes" && rec.status !== "learning" && (rec.mistakes === 0 || rec.status === "mastered")) return false;
+        if (listState.filter === "starred" && !rec.starred) return false;
+        if (listState.filter === "phrase" && w.pos !== "phr.") return false;
+        if (q) {
+          return w.word.toLowerCase().includes(q) || w.cn.toLowerCase().includes(q) || w.pos.toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      document.getElementById("list-count-text").textContent = `${items.length} 词`;
+      const container = document.getElementById("word-list");
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-state">没有匹配的词条</div>`;
+        return;
+      }
+
+      container.innerHTML = items.map(w => {
+        const rec = getWordRec(w.id);
+        const dotCls = rec.status === "mastered" ? "mastered" : rec.status === "fuzzy" ? "fuzzy" : rec.status === "learning" ? "learning" : "";
+        return `
+          <div class="word-row" data-id="${w.id}">
+            <div class="word-row-main">
+              <div class="word-row-head">
+                <span class="word-row-en ${listState.maskEn ? "masked" : ""}">${esc(w.word)}</span>
+                ${w.ipa ? `<span class="word-row-ipa ${listState.maskEn ? "masked" : ""}">${esc(w.ipa)}</span>` : ""}
+                <span class="badge" style="font-size:10.5px;">${w.pos === "phr." ? "短语" : esc(w.pos)}</span>
+              </div>
+              <div class="word-row-cn ${listState.maskCn ? "masked" : ""}">${esc(w.cn)}</div>
+            </div>
+            <div class="word-row-side">
+              <span class="dot-status ${dotCls}" title="掌握状态"></span>
+              <button class="circle-btn row-speak" data-word="${esc(w.word)}" style="width:32px;height:32px;font-size:14px;" title="朗读">🔊</button>
+              <button class="circle-btn row-star ${rec.starred ? "starred" : ""}" data-id="${w.id}" style="width:32px;height:32px;font-size:14px;" title="收藏">${rec.starred ? "★" : "☆"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".word-row").forEach(row => {
+        row.onclick = e => {
+          if (e.target.closest("button")) return;
+          if (listState.maskCn || listState.maskEn) {
+            row.querySelectorAll(".masked").forEach(m => m.classList.remove("masked"));
+            return;
+          }
+          openDetailModal(Number(row.dataset.id));
+        };
+      });
+
+      container.querySelectorAll(".row-speak").forEach(btn => {
+        btn.onclick = e => {
+          e.stopPropagation();
+          speakText(btn.dataset.word, 0.94, btn);
+        };
+      });
+
+      container.querySelectorAll(".row-star").forEach(btn => {
+        btn.onclick = e => {
+          e.stopPropagation();
+          const rec = getWordRec(Number(btn.dataset.id));
+          rec.starred = !rec.starred;
+          saveState();
+          updateHeaderAndScopes();
+          renderWordList();
+        };
+      });
+    }
+
+    function openDetailModal(id) {
+      const w = VOCAB_DATA.find(x => x.id === id);
+      if (!w) return;
+      const rec = getWordRec(id);
+      const modal = document.getElementById("detail-modal");
+      const sheet = document.getElementById("detail-sheet");
+
+      sheet.innerHTML = `
+        <div class="sheet-handle"></div>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <span class="badge">图${w.page} · #${w.id}</span>
+            ${statusBadgeHTML(rec)}
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="circle-btn" id="modal-speak">🔊</button>
+            <button class="circle-btn ${rec.starred ? "starred" : ""}" id="modal-star">${rec.starred ? "★" : "☆"}</button>
+            <button class="circle-btn" id="modal-close">✕</button>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:28px; font-weight:800;">${esc(w.word)}</div>
+          <div class="ipa-row" style="justify-content:flex-start; margin-top:6px;">
+            ${w.ipa ? `<span class="ipa-text">${esc(w.ipa)}</span>` : ""}
+            <span class="pos-tag">${w.pos === "phr." ? "短语搭配" : esc(w.pos)}</span>
+          </div>
+          <div style="font-size:19px; font-weight:700; margin-top:12px;">${esc(w.cn)}</div>
+          <div class="example-box" style="margin-top:14px;">
+            <div class="example-en">
+              <span>${esc(w.exEn)}</span>
+              <button class="example-speak" id="modal-ex-speak">🔊</button>
+            </div>
+            <div class="example-cn">${esc(w.exCn)}</div>
+          </div>
+        </div>
+        <div class="rate-grid" style="margin-top:16px;">
+          <button class="rate-btn forgot" data-mrate="learning">需加强</button>
+          <button class="rate-btn fuzzy" data-mrate="fuzzy">有点模糊</button>
+          <button class="rate-btn know" data-mrate="mastered">已掌握</button>
+        </div>
+      `;
+
+      modal.classList.add("open");
+      document.getElementById("modal-close").onclick = () => modal.classList.remove("open");
+      document.getElementById("modal-speak").onclick = () => speakText(w.word, 0.94);
+      document.getElementById("modal-ex-speak").onclick = () => speakText(w.exEn, 0.94);
+      document.getElementById("modal-star").onclick = () => {
+        rec.starred = !rec.starred;
+        saveState();
+        updateHeaderAndScopes();
+        openDetailModal(id);
+        renderWordList();
+      };
+      sheet.querySelectorAll("[data-mrate]").forEach(btn => {
+        btn.onclick = () => {
+          rec.status = btn.dataset.mrate;
+          saveState();
+          updateHeaderAndScopes();
+          modal.classList.remove("open");
+          renderWordList();
+          showToast("状态已更新");
+        };
+      });
+    }
+
+    // =========================================================================
+    // 8. 事件绑定与初始化
+    // =========================================================================
+    function selectScope(scopeId) {
+      state.prefs.scope = scopeId;
+      saveState();
+      updateHeaderAndScopes();
+      buildLearnSession();
+      if (activeTab === "quiz") buildQuiz();
+      if (activeTab === "spell") buildSpellSession();
+      if (activeTab === "list") renderWordList();
+    }
+
+    document.getElementById("scope-bar").addEventListener("click", e => {
+      const btn = e.target.closest("[data-scope]");
+      if (btn) selectScope(btn.dataset.scope);
+    });
+
+    document.getElementById("btn-theme").onclick = () => {
+      state.prefs.theme = state.prefs.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    };
+
+    document.getElementById("btn-accent").onclick = () => {
+      state.prefs.accent = state.prefs.accent === "en-GB" ? "en-US" : "en-GB";
+      saveState();
+      updateHeaderAndScopes();
+      showToast(state.prefs.accent === "en-GB" ? "已切换为英式发音" : "已切换为美式发音");
+    };
+
+    document.getElementById("btn-auto-audio").onclick = () => {
+      state.prefs.autoAudio = !state.prefs.autoAudio;
+      saveState();
+      updateHeaderAndScopes();
+      showToast(state.prefs.autoAudio ? "已开启切卡自动读音" : "已关闭自动读音");
+    };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => {
+        const tab = btn.dataset.tab;
+        if (tab === "quiz" && quizState.questions.length === 0) buildQuiz();
+        if (tab === "spell" && spellState.queue.length === 0) buildSpellSession();
+        switchTab(tab);
+      };
+    });
+
+    // Learn controls
+    document.getElementById("learn-mode-seg").onclick = e => {
+      const b = e.target.closest("[data-mode]");
+      if (!b) return;
+      state.prefs.learnMode = b.dataset.mode;
+      learnSession.flipped = false;
+      saveState();
+      renderLearn();
+    };
+
+    document.getElementById("btn-shuffle").onclick = () => {
+      state.prefs.shuffle = !state.prefs.shuffle;
+      saveState();
+      buildLearnSession();
+    };
+
+    document.getElementById("btn-unmastered-only").onclick = () => {
+      state.prefs.unmasteredOnly = !state.prefs.unmasteredOnly;
+      saveState();
+      buildLearnSession();
+    };
+
+    // Quiz controls
+    document.getElementById("quiz-type-seg").onclick = e => {
+      const b = e.target.closest("[data-qtype]");
+      if (!b) return;
+      quizState.type = b.dataset.qtype;
+      buildQuiz();
+    };
+
+    document.getElementById("quiz-len-seg").onclick = e => {
+      const b = e.target.closest("[data-qlen]");
+      if (!b) return;
+      quizState.len = Number(b.dataset.qlen);
+      buildQuiz();
+    };
+
+    // Spell controls
+    document.getElementById("btn-spell-shuffle").onclick = () => {
+      spellState.shuffle = !spellState.shuffle;
+      buildSpellSession();
+    };
+    document.getElementById("btn-spell-restart").onclick = buildSpellSession;
+
+    // List controls
+    document.getElementById("list-search").oninput = e => {
+      listState.search = e.target.value;
+      renderWordList();
+    };
+    document.getElementById("btn-mask-cn").onclick = () => {
+      listState.maskCn = !listState.maskCn;
+      renderWordList();
+    };
+    document.getElementById("btn-mask-en").onclick = () => {
+      listState.maskEn = !listState.maskEn;
+      renderWordList();
+    };
+    document.getElementById("list-filter-seg").onclick = e => {
+      const b = e.target.closest("[data-lfilter]");
+      if (!b) return;
+      listState.filter = b.dataset.lfilter;
+      renderWordList();
+    };
+
+    document.getElementById("detail-modal").onclick = e => {
+      if (e.target.id === "detail-modal") e.target.classList.remove("open");
+    };
+
+    // Backup & Reset
+    document.getElementById("btn-export").onclick = async () => {
+      const payload = JSON.stringify(state);
+      try {
+        await navigator.clipboard.writeText(payload);
+        showToast("学习进度 JSON 已复制到剪贴板");
+      } catch {
+        prompt("请复制下面这段进度备份：", payload);
+      }
+    };
+
+    document.getElementById("btn-import").onclick = () => {
+      const input = prompt("请粘贴之前导出的进度备份 JSON：");
+      if (!input) return;
+      try {
+        const parsed = JSON.parse(input);
+        if (parsed && parsed.progress) {
+          state = { ...state, ...parsed };
+          saveState();
+          applyTheme();
+          updateHeaderAndScopes();
+          buildLearnSession();
+          renderWordList();
+          showToast("学习进度已导入");
+        } else {
+          showToast("格式不正确");
+        }
+      } catch {
+        showToast("无法解析 JSON 备份");
+      }
+    };
+
+    document.getElementById("btn-reset").onclick = () => {
+      if (!confirm("确定清空所有掌握状态、错词和收藏记录吗？")) return;
+      state.progress = {};
+      state.daily = { date: todayKey(), count: 0 };
+      saveState();
+      updateHeaderAndScopes();
+      buildLearnSession();
+      renderWordList();
+      showToast("已重置学习记录");
+    };
+
+    // Keyboard shortcuts for desktop convenience
+    document.addEventListener("keydown", e => {
+      if (activeTab !== "learn") return;
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (learnSession.finished || learnSession.queue.length === 0) return;
+      const wordObj = VOCAB_DATA.find(w => w.id === learnSession.queue[learnSession.index]);
+      if (!wordObj) return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard(wordObj);
+      } else if (e.key === "1" && learnSession.flipped) {
+        rateCurrentCard("learning");
+      } else if (e.key === "2" && learnSession.flipped) {
+        rateCurrentCard("fuzzy");
+      } else if (e.key === "3" && learnSession.flipped) {
+        rateCurrentCard("mastered");
+      } else if (e.key.toLowerCase() === "r") {
+        speakText(wordObj.word, 0.94);
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("btn-next-card")?.click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btn-prev-card")?.click();
+      }
+    });
+
+    // Boot
+    applyTheme();
+    updateHeaderAndScopes();
+    buildLearnSession();
+
+    // Register PWA manifest & offline Service Worker only on HTTP(S)/localhost
+    if (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+      const mLink = document.createElement("link");
+      mLink.rel = "manifest";
+      mLink.href = "./manifest.webmanifest";
+      document.head.appendChild(mLink);
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+  </script>
+</body>
+</html>
