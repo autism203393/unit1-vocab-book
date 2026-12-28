@@ -1,0 +1,16 @@
+{
+  "name": "Unit 1 掌上背单词 · 97词",
+  "short_name": "背单词97",
+  "description": "教材四页词表离线记忆卡、测验与拼写练习",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#D95D48",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23D95D48'/%3E%3Cpath d='M56 50h68a12 12 0 0 1 12 12v76a8 8 0 0 1-8 8H64a16 16 0 0 1-16-16V58a8 8 0 0 1 8-8z' fill='%23FFFDF9'/%3E%3Cpath d='M72 78h44M72 100h44M72 122h28' stroke='%23D95D48' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
